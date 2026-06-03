@@ -704,10 +704,19 @@
             transform: translateY(-2px);
         }
 
-        .input-placeholder {
-            color: var(--text-tertiary);
+        .input-editor {
+            color: var(--text-primary);
             font-size: 14px;
             margin-bottom: 12px;
+            min-height: 24px;
+            outline: none;
+            cursor: text;
+        }
+
+        .input-editor:empty:before {
+            content: attr(placeholder);
+            color: var(--text-tertiary);
+            pointer-events: none;
         }
 
         .input-toolbar {
@@ -1361,7 +1370,7 @@
 
                 <div class="input-section">
                     <div class="input-container">
-                        <div class="input-placeholder">可以描述任务或提问任何问题</div>
+                        <div class="input-editor" contenteditable="true" placeholder="可以描述任务或提问任何问题"></div>
                         <div class="input-toolbar">
                             <div class="toolbar-left">
                                 <div class="toolbar-btn-wrapper">
@@ -1523,19 +1532,35 @@
 
         // 输入框焦点效果
         const inputContainer = document.querySelector('.input-container');
-        const inputPlaceholder = document.querySelector('.input-placeholder');
+        const inputEditor = document.querySelector('.input-editor');
         
-        inputContainer.addEventListener('click', function() {
+        inputContainer.addEventListener('click', function(e) {
+            // 如果点击的是工具栏按钮，不触发聚焦
+            if (e.target.closest('.input-toolbar') || e.target.closest('button')) {
+                return;
+            }
             this.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
-            inputPlaceholder.style.color = '#bbb';
+            if (inputEditor) {
+                inputEditor.focus();
+            }
         });
 
         document.addEventListener('click', function(e) {
             if (!inputContainer.contains(e.target)) {
                 inputContainer.style.boxShadow = '';
-                inputPlaceholder.style.color = '';
             }
         });
+
+        // 输入框焦点事件
+        if (inputEditor) {
+            inputEditor.addEventListener('focus', function() {
+                inputContainer.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            });
+            
+            inputEditor.addEventListener('blur', function() {
+                inputContainer.style.boxShadow = '';
+            });
+        }
 
         // 窗口控制按钮
         document.querySelector('.window-btn.minimize').addEventListener('click', function() {
