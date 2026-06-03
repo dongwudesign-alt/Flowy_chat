@@ -247,16 +247,18 @@
             align-items: center;
             gap: 8px;
             padding: 10px 12px;
-            background: var(--bg-hover);
+            background: #ffffff;
             border-radius: 10px;
             color: var(--text-tertiary);
             font-size: 13px;
             cursor: text;
             transition: all 0.2s;
+            border: 1px solid #e5e5e5;
         }
 
         .search-box:hover {
-            background: #eeeeee;
+            background: #f9f9f9;
+            border-color: #d0d0d0;
         }
 
         .search-box svg {
@@ -278,11 +280,13 @@
             cursor: pointer;
             transition: all 0.2s;
             font-weight: 500;
+            border: 1px solid #d0d0d0;
         }
 
         .new-agent-btn:hover {
             background: #eeeeee;
             color: var(--text-primary);
+            border-color: #b0b0b0;
         }
 
         .new-agent-btn svg {
@@ -402,9 +406,40 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
 
+        .points-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .points-icon {
+            width: 18px;
+            height: 18px;
+            color: #f59e0b;
+        }
+
+        .points-value {
+            color: var(--text-primary);
+        }
+
+        .buy-btn {
+            color: #f97316;
+            cursor: pointer;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+
+        .buy-btn:hover {
+            color: #ea580c;
+            text-decoration: underline;
+        }
+
         .header-actions {
             display: flex;
-            gap: 8px;
+            gap: 4px;
         }
 
         .icon-btn {
@@ -429,6 +464,28 @@
         .icon-btn svg {
             width: 18px;
             height: 18px;
+        }
+
+        .brain-btn .brain-icon {
+            transition: all 0.3s;
+        }
+
+        .brain-btn.active .brain-icon {
+            fill: currentColor;
+            stroke: currentColor;
+        }
+
+        .shrink-btn .shrink-icon {
+            transition: all 0.3s;
+        }
+
+        .shrink-btn.active .shrink-icon {
+            fill: currentColor;
+            stroke: currentColor;
+        }
+
+        .shrink-btn.active .shrink-icon line {
+            stroke: white;
         }
 
         /* 内容区域 */
@@ -463,6 +520,77 @@
         .welcome-subtitle {
             font-size: 15px;
             color: var(--text-secondary);
+        }
+
+        /* 产品经理页面样式 */
+        .pm-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            text-align: center;
+        }
+
+        .pm-avatar {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+
+        .pm-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-primary);
+        }
+
+        .pm-title .pm-sparkle {
+            color: #ff6b6b;
+            font-size: 20px;
+        }
+
+        .pm-subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 60px;
+        }
+
+        .pm-suggestions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .pm-suggestion-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 20px;
+            background: #f8f8f8;
+            border-radius: 24px;
+            font-size: 14px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 280px;
+        }
+
+        .pm-suggestion-item:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .pm-arrow {
+            color: #999;
+            font-size: 14px;
         }
 
         /* Skill 卡片网格 */
@@ -568,6 +696,12 @@
             border-radius: 16px;
             padding: 16px;
             box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+
+        .input-container:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            transform: translateY(-2px);
         }
 
         .input-placeholder {
@@ -599,6 +733,7 @@
             transition: all 0.2s;
             border: none;
             background: var(--bg-hover);
+            height: 32px;
         }
 
         .toolbar-btn:hover {
@@ -614,6 +749,123 @@
         .toolbar-right {
             display: flex;
             gap: 6px;
+        }
+
+        /* 模型选择下拉菜单 */
+        .model-dropdown {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 8px;
+            min-width: 280px;
+            display: none;
+            z-index: 100;
+        }
+
+        .model-dropdown.show {
+            display: block;
+        }
+
+        .model-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .model-dropdown-item:hover {
+            background: #f5f5f5;
+        }
+
+        .model-dropdown-item.selected {
+            background: #f0f0f0;
+        }
+
+        .model-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .model-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .model-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .model-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .model-points {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .model-badge {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .model-badge.hot {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .model-dropdown-divider {
+            height: 1px;
+            background: #e5e5e5;
+            margin: 8px 0;
+        }
+
+        .model-dropdown-footer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .model-dropdown-footer:hover {
+            background: #f5f5f5;
+        }
+
+        .model-dropdown-footer svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .model-dropdown-footer .arrow {
+            margin-left: auto;
+            font-size: 12px;
+        }
+
+        .toolbar-btn-wrapper {
+            position: relative;
         }
 
         .action-btn {
@@ -638,6 +890,38 @@
         .action-btn svg {
             width: 18px;
             height: 18px;
+        }
+
+        .file-tag {
+            position: relative;
+            cursor: default;
+        }
+
+        .file-tag .delete-btn {
+            display: none;
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            align-items: center;
+            justify-content: center;
+            background: #ff4444;
+            border-radius: 50%;
+            cursor: pointer;
+            color: white;
+            font-size: 12px;
+            border: none;
+            padding: 0;
+        }
+
+        .file-tag:hover .delete-btn {
+            display: flex;
+        }
+
+        .file-tag:hover {
+            padding-right: 28px;
         }
 
         .send-btn {
@@ -751,10 +1035,10 @@
                             </div>
                             <div class="nav-item">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                    <polyline points="14 2 14 8 20 8"/>
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
                                 </svg>
-                                <span>文件</span>
+                                <span>知识库</span>
                             </div>
                             <div class="nav-item">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -765,32 +1049,33 @@
                             </div>
                             <div class="nav-item">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
                                 </svg>
-                                <span>记忆</span>
+                                <span>会议</span>
                             </div>
                             <div class="nav-item">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                    <line x1="8" y1="21" x2="16" y2="21"/>
+                                    <line x1="12" y1="17" x2="12" y2="21"/>
+                                    <polygon points="10 8 16 12 10 16 10 8"/>
                                 </svg>
-                                <span>Lab</span>
+                                <span>AI视频</span>
                             </div>
                         </nav>
                     </div>
                     <div class="sidebar-bottom">
                         <div class="nav-item">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="3"/>
-                                <path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 6.34L2.1 2.1m17.8 17.8l-4.24-4.24M6.34 17.66l-4.24 4.24M23 12h-6m-6 0H1m20.07-4.93l-4.24 4.24M6.34 6.34l-4.24-4.24"/>
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                             </svg>
-                            <span>探索</span>
-                        </div>
-                        <div class="nav-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="3" width="18" height="18" rx="2"/>
-                                <path d="M3 9h18M9 21V9"/>
-                            </svg>
-                            <span>空间</span>
+                            <span>社区</span>
                         </div>
                         <div class="nav-item">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -812,15 +1097,17 @@
                             </svg>
                             <span>搜索</span>
                         </div>
-                        <div class="new-agent-btn">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="12" y1="5" x2="12" y2="19"/>
-                                <line x1="5" y1="12" x2="19" y2="12"/>
-                            </svg>
-                            <span>新建 Agent</span>
-                        </div>
                     </div>
                     <div class="agent-list">
+                        <div class="agent-item active">
+                            <div class="agent-avatar" style="background: #000000;">
+                                <span style="color: white; font-weight: bold;">F</span>
+                            </div>
+                            <div class="agent-info">
+                                <div class="agent-name">FlowyAIPC</div>
+                                <div class="agent-desc">随时随地，帮您高效干活</div>
+                            </div>
+                        </div>
                         <div class="agent-item">
                             <div class="agent-avatar" style="background: #ffe4e1;">
                                 <span>👩‍💼</span>
@@ -828,15 +1115,6 @@
                             <div class="agent-info">
                                 <div class="agent-name">产品经理</div>
                                 <div class="agent-desc">结果导向、简洁高效、不说...</div>
-                            </div>
-                        </div>
-                        <div class="agent-item active">
-                            <div class="agent-avatar" style="background: #ff6b6b;">
-                                <span style="color: white; font-weight: bold;">Q</span>
-                            </div>
-                            <div class="agent-info">
-                                <div class="agent-name">QClaw</div>
-                                <div class="agent-desc">随时随地，帮您高效干活</div>
                             </div>
                         </div>
                         <div class="agent-item">
@@ -882,21 +1160,40 @@
             <!-- 右侧主内容区 -->
             <main class="main-content">
                 <header class="main-header">
-                    <div class="tab-switcher">
-                        <button class="tab-btn active">对话</button>
-                        <button class="tab-btn">工作室</button>
+                    <div class="points-display">
+                        <svg class="points-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        <span class="points-value">23142</span>
+                        <span>|</span>
+                        <span class="buy-btn">购买</span>
                     </div>
                     <div class="header-actions">
-                        <button class="icon-btn">
+                        <button class="icon-btn" title="刷新">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <polyline points="23 4 23 10 17 10"/>
+                                <polyline points="1 20 1 14 7 14"/>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                            </svg>
+                        </button>
+                        <button class="icon-btn shrink-btn" title="缩小上下文" onclick="this.classList.toggle('active')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-icon">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="8" y1="12" x2="16" y2="12"/>
+                            </svg>
+                        </button>
+                        <button class="icon-btn brain-btn" title="大脑" onclick="this.classList.toggle('active')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="brain-icon">
+                                <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
+                                <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
                             </svg>
                         </button>
                     </div>
                 </header>
 
-                <div class="content-area">
-                    <div class="welcome-section">
+                <div class="content-area" id="contentArea">
+                    <!-- 默认显示FlowyAIPC页面 -->
+                    <div class="welcome-section" id="flowyWelcome">
                         <h1 class="welcome-title">
                             hi，我是Flowy
                             <span class="sparkle">✨</span>
@@ -904,7 +1201,101 @@
                         <p class="welcome-subtitle">随时随地，帮您高效干活</p>
                     </div>
 
-                    <button class="refresh-btn">
+                    <!-- 产品经理页面 -->
+                    <div class="pm-page" id="pmPage" style="display: none;">
+                        <div class="pm-avatar">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <!-- 头发 -->
+                                <ellipse cx="60" cy="45" rx="35" ry="30" fill="#ffb6c1"/>
+                                <path d="M25 45 Q25 20 60 15 Q95 20 95 45" fill="#ffb6c1"/>
+                                <!-- 脸 -->
+                                <ellipse cx="60" cy="55" rx="28" ry="32" fill="#ffe4d6"/>
+                                <!-- 眼睛 -->
+                                <ellipse cx="50" cy="52" rx="4" ry="5" fill="#333"/>
+                                <ellipse cx="70" cy="52" rx="4" ry="5" fill="#333"/>
+                                <!-- 腮红 -->
+                                <ellipse cx="45" cy="62" rx="5" ry="3" fill="#ffb6c1" opacity="0.6"/>
+                                <ellipse cx="75" cy="62" rx="5" ry="3" fill="#ffb6c1" opacity="0.6"/>
+                                <!-- 嘴巴 -->
+                                <path d="M55 68 Q60 72 65 68" stroke="#ff9999" stroke-width="2" fill="none"/>
+                                <!-- 身体/衣服 -->
+                                <path d="M35 85 Q60 80 85 85 L90 110 L30 110 Z" fill="#fff"/>
+                                <!-- 电脑 -->
+                                <rect x="45" y="75" width="30" height="20" rx="2" fill="#e0e0e0"/>
+                                <rect x="47" y="77" width="26" height="14" rx="1" fill="#87ceeb"/>
+                                <!-- 柯基 -->
+                                <ellipse cx="85" cy="95" rx="15" ry="10" fill="#f4a460"/>
+                                <ellipse cx="95" cy="88" rx="8" ry="7" fill="#f4a460"/>
+                                <ellipse cx="98" cy="85" rx="3" ry="2" fill="#333"/>
+                                <ellipse cx="92" cy="85" rx="3" ry="2" fill="#333"/>
+                            </svg>
+                        </div>
+                        <h1 class="pm-title">
+                            Hi，我是产品经理
+                            <span class="pm-sparkle">✦</span>
+                        </h1>
+                        <p class="pm-subtitle">结果导向、简洁高效、不说废话的产品负责人</p>
+                        <div class="pm-suggestions">
+                            <div class="pm-suggestion-item" style="background-color: #ffffff;">
+                                <span>帮我写一份产品需求文档</span>
+                                <span class="pm-arrow">→</span>
+                            </div>
+                            <div class="pm-suggestion-item" style="background-color: #ffffff;">
+                                <span>分析用户反馈帮我优先级排序需求</span>
+                                <span class="pm-arrow">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 游戏设计师页面 -->
+                    <div class="pm-page" id="gameDesignerPage" style="display: none;">
+                        <div class="pm-avatar">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <!-- 游戏手柄主体 -->
+                                <path d="M25 50 Q25 35 40 35 L80 35 Q95 35 95 50 L95 70 Q95 85 80 85 L40 85 Q25 85 25 70 Z" fill="#a855f7"/>
+                                <!-- 手柄左侧握把 -->
+                                <ellipse cx="35" cy="75" rx="15" ry="18" fill="#9333ea"/>
+                                <!-- 手柄右侧握把 -->
+                                <ellipse cx="85" cy="75" rx="15" ry="18" fill="#9333ea"/>
+                                <!-- 方向键背景 -->
+                                <circle cx="45" cy="55" r="12" fill="#7c3aed"/>
+                                <!-- 方向键十字 -->
+                                <rect x="42" y="48" width="6" height="14" rx="1" fill="#fff"/>
+                                <rect x="38" y="52" width="14" height="6" rx="1" fill="#fff"/>
+                                <!-- 右侧功能键背景 -->
+                                <circle cx="75" cy="55" r="12" fill="#7c3aed"/>
+                                <!-- 功能键 - 彩色按钮 -->
+                                <circle cx="75" cy="50" r="3" fill="#fbbf24"/>
+                                <circle cx="80" cy="55" r="3" fill="#34d399"/>
+                                <circle cx="75" cy="60" r="3" fill="#60a5fa"/>
+                                <circle cx="70" cy="55" r="3" fill="#f87171"/>
+                                <!-- 中间装饰线 -->
+                                <rect x="55" y="52" width="10" height="2" rx="1" fill="#7c3aed"/>
+                                <rect x="55" y="58" width="10" height="2" rx="1" fill="#7c3aed"/>
+                                <!-- 手柄连接线 -->
+                                <path d="M60 35 Q60 25 70 20" stroke="#a855f7" stroke-width="3" fill="none"/>
+                                <!-- 星星装饰 -->
+                                <text x="85" y="25" font-size="16" fill="#fbbf24">✦</text>
+                            </svg>
+                        </div>
+                        <h1 class="pm-title">
+                            Hi，我是游戏设计师
+                            <span class="pm-sparkle">✦</span>
+                        </h1>
+                        <p class="pm-subtitle">游戏机制+系统设计+数值平衡，好玩是王道</p>
+                        <div class="pm-suggestions">
+                            <div class="pm-suggestion-item" style="background-color: #ffffff;">
+                                <span>帮我设计roguelike游戏的数值系统</span>
+                                <span class="pm-arrow">→</span>
+                            </div>
+                            <div class="pm-suggestion-item" style="background-color: #ffffff;">
+                                <span>分析这个游戏关卡设计的优缺点</span>
+                                <span class="pm-arrow">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="refresh-btn" id="refreshBtn">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <polyline points="23 4 23 10 17 10"/>
                             <polyline points="1 20 1 14 7 14"/>
@@ -913,7 +1304,7 @@
                         <span>换一换</span>
                     </button>
 
-                    <div class="skills-grid">
+                    <div class="skills-grid" id="skillsGrid">
                         <div class="skill-card">
                             <div class="skill-title">安装你的第一个Skill</div>
                             <div class="skill-desc">一键教你安装超能力</div>
@@ -973,15 +1364,88 @@
                         <div class="input-placeholder">可以描述任务或提问任何问题</div>
                         <div class="input-toolbar">
                             <div class="toolbar-left">
-                                <button class="toolbar-btn">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                                    </svg>
-                                    <span>Auto</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 12px; height: 12px;">
-                                        <polyline points="6 9 12 15 18 9"/>
-                                    </svg>
-                                </button>
+                                <div class="toolbar-btn-wrapper">
+                                    <button class="toolbar-btn" id="modelSelectBtn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                                        </svg>
+                                        <span id="selectedModel">Auto</span>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 12px; height: 12px;">
+                                            <polyline points="6 9 12 15 18 9"/>
+                                        </svg>
+                                    </button>
+                                    <div class="model-dropdown" id="modelDropdown">
+                                        <div class="model-dropdown-item selected" data-model="Auto" data-points="x1.0">
+                                            <div class="model-icon" style="background: #f0f0f0;">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                                                </svg>
+                                            </div>
+                                            <div class="model-info">
+                                                <span class="model-name">Auto</span>
+                                                <span class="model-points">x1.0 积分</span>
+                                            </div>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; color: #999;">
+                                                <polyline points="20 6 9 17 4 12"/>
+                                            </svg>
+                                        </div>
+                                        <div class="model-dropdown-item" data-model="Hy3 preview" data-points="x0.5">
+                                            <div class="model-icon" style="background: #dbeafe;">
+                                                <svg viewBox="0 0 24 24" fill="#3b82f6" stroke="none">
+                                                    <circle cx="12" cy="12" r="10"/>
+                                                </svg>
+                                            </div>
+                                            <div class="model-info">
+                                                <span class="model-name">Hy3 preview</span>
+                                                <span class="model-points">x0.5 积分</span>
+                                            </div>
+                                        </div>
+                                        <div class="model-dropdown-item" data-model="DeepSeek-V4-Pro" data-points="x2.3">
+                                            <div class="model-icon" style="background: #fef3c7;">
+                                                <svg viewBox="0 0 24 24" fill="#f59e0b" stroke="none">
+                                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                                </svg>
+                                            </div>
+                                            <div class="model-info">
+                                                <span class="model-name">DeepSeek-V4-Pro</span>
+                                                <span class="model-points">x2.3 积分</span>
+                                            </div>
+                                            <span class="model-badge hot">爆满</span>
+                                        </div>
+                                        <div class="model-dropdown-item" data-model="MiniMax-M2.7" data-points="x0.7">
+                                            <div class="model-icon" style="background: #fce7f3;">
+                                                <svg viewBox="0 0 24 24" fill="#ec4899" stroke="none">
+                                                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                                                </svg>
+                                            </div>
+                                            <div class="model-info">
+                                                <span class="model-name">MiniMax-M2.7</span>
+                                                <span class="model-points">x0.7 积分</span>
+                                            </div>
+                                        </div>
+                                        <div class="model-dropdown-item" data-model="MiniMax-M2.5" data-points="x0.5">
+                                            <div class="model-icon" style="background: #fce7f3;">
+                                                <svg viewBox="0 0 24 24" fill="#ec4899" stroke="none">
+                                                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                                                </svg>
+                                            </div>
+                                            <div class="model-info">
+                                                <span class="model-name">MiniMax-M2.5</span>
+                                                <span class="model-points">x0.5 积分</span>
+                                            </div>
+                                        </div>
+                                        <div class="model-dropdown-divider"></div>
+                                        <div class="model-dropdown-footer">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                                <path d="M2 17l10 5 10-5"/>
+                                                <path d="M2 12l10 5 10-5"/>
+                                            </svg>
+                                            <span>本地大模型</span>
+                                            <span class="arrow">›</span>
+                                        </div>
+                                    </div>
+                                </div>
                                 <button class="toolbar-btn">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
@@ -994,7 +1458,8 @@
                                 </button>
                             </div>
                             <div class="toolbar-right">
-                                <button class="action-btn">
+                                <input type="file" id="fileInput" style="display: none;" multiple>
+                                <button class="action-btn" id="attachBtn" title="上传附件">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
                                     </svg>
@@ -1086,6 +1551,165 @@
                 window.close();
             }
         });
+
+        // 附件上传功能
+        (function() {
+            const attachBtn = document.getElementById('attachBtn');
+            const fileInput = document.getElementById('fileInput');
+            const inputContainer = document.querySelector('.input-container');
+            
+            if (attachBtn && fileInput) {
+                attachBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    fileInput.click();
+                });
+            }
+        
+        if (fileInput) {
+            fileInput.addEventListener('change', function(e) {
+                const files = e.target.files;
+                if (files.length > 0) {
+                    // 显示已上传文件
+                    let fileListHtml = '<div class="uploaded-files" style="margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 8px;">';
+                    for (let i = 0; i < files.length; i++) {
+                        const file = files[i];
+                        fileListHtml += `
+                            <div class="file-tag" style="display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f0f0f0; border-radius: 6px; font-size: 13px; color: #333;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                                <span>${file.name}</span>
+                                <span style="color: #999; font-size: 11px;">(${(file.size / 1024).toFixed(1)} KB)</span>
+                                <button class="delete-btn" onclick="this.parentElement.remove()" title="删除">×</button>
+                            </div>
+                        `;
+                    }
+                    fileListHtml += '</div>';
+                    
+                    // 插入到输入框上方
+                    if (inputContainer) {
+                        const existingFiles = inputContainer.querySelector('.uploaded-files');
+                        if (existingFiles) {
+                            existingFiles.remove();
+                        }
+                        inputContainer.insertAdjacentHTML('afterbegin', fileListHtml);
+                    }
+                }
+            });
+        }
+        })();
+
+        // 模型选择下拉菜单
+        (function() {
+            const modelSelectBtn = document.getElementById('modelSelectBtn');
+            const modelDropdown = document.getElementById('modelDropdown');
+            const selectedModel = document.getElementById('selectedModel');
+            
+            if (modelSelectBtn && modelDropdown) {
+                // 点击按钮切换下拉菜单
+                modelSelectBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    modelDropdown.classList.toggle('show');
+                });
+                
+                // 点击选项选择模型
+                modelDropdown.querySelectorAll('.model-dropdown-item').forEach(item => {
+                    item.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const modelName = this.dataset.model;
+                        
+                        // 更新选中状态
+                        modelDropdown.querySelectorAll('.model-dropdown-item').forEach(i => {
+                            i.classList.remove('selected');
+                            const checkmark = i.querySelector('svg:last-child');
+                            if (checkmark) checkmark.style.display = 'none';
+                        });
+                        this.classList.add('selected');
+                        
+                        // 显示对勾
+                        const checkmark = this.querySelector('svg:last-child');
+                        if (checkmark) checkmark.style.display = 'block';
+                        
+                        // 更新按钮文字
+                        selectedModel.textContent = modelName;
+                        
+                        // 关闭下拉菜单
+                        modelDropdown.classList.remove('show');
+                    });
+                });
+                
+                // 点击外部关闭下拉菜单
+                document.addEventListener('click', function() {
+                    modelDropdown.classList.remove('show');
+                });
+                
+                // 初始化：隐藏非选中项的对勾
+                modelDropdown.querySelectorAll('.model-dropdown-item').forEach(item => {
+                    if (!item.classList.contains('selected')) {
+                        const checkmark = item.querySelector('svg:last-child');
+                        if (checkmark) checkmark.style.display = 'none';
+                    }
+                });
+            }
+        })();
+
+        // Agent 切换功能
+        (function() {
+            const agentItems = document.querySelectorAll('.agent-item');
+            const flowyWelcome = document.getElementById('flowyWelcome');
+            const pmPage = document.getElementById('pmPage');
+            const gameDesignerPage = document.getElementById('gameDesignerPage');
+            const refreshBtn = document.getElementById('refreshBtn');
+            const skillsGrid = document.getElementById('skillsGrid');
+            
+            // 隐藏所有专属页面的辅助函数
+            function hideAllSpecialPages() {
+                if (pmPage) pmPage.style.display = 'none';
+                if (gameDesignerPage) gameDesignerPage.style.display = 'none';
+            }
+            
+            // 显示默认页面的辅助函数
+            function showDefaultPage() {
+                hideAllSpecialPages();
+                if (flowyWelcome) flowyWelcome.style.display = 'block';
+                if (refreshBtn) refreshBtn.style.display = 'flex';
+                if (skillsGrid) skillsGrid.style.display = 'grid';
+            }
+            
+            agentItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // 更新选中状态
+                    agentItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const agentName = this.querySelector('.agent-name').textContent;
+                    
+                    if (agentName === '产品经理') {
+                        // 显示产品经理页面
+                        hideAllSpecialPages();
+                        if (flowyWelcome) flowyWelcome.style.display = 'none';
+                        if (refreshBtn) refreshBtn.style.display = 'none';
+                        if (skillsGrid) skillsGrid.style.display = 'none';
+                        if (pmPage) pmPage.style.display = 'flex';
+                    } else if (agentName === '游戏设计师') {
+                        // 显示游戏设计师页面
+                        hideAllSpecialPages();
+                        if (flowyWelcome) flowyWelcome.style.display = 'none';
+                        if (refreshBtn) refreshBtn.style.display = 'none';
+                        if (skillsGrid) skillsGrid.style.display = 'none';
+                        if (gameDesignerPage) gameDesignerPage.style.display = 'flex';
+                    } else if (agentName === 'FlowyAIPC') {
+                        // 显示 FlowyAIPC 默认页面
+                        showDefaultPage();
+                    } else {
+                        // 其他 Agent 显示默认页面
+                        showDefaultPage();
+                    }
+                });
+            });
+        })();
     </script>
 </body>
 </html>
