@@ -689,6 +689,8 @@
         .input-section {
             margin-top: auto;
             padding: 0 50px 20px;
+            display: flex;
+            flex-direction: column;
         }
 
         .input-container {
@@ -948,7 +950,7 @@
         }
 
         .send-btn:hover {
-            background: var(--text-primary);
+            background: #E55318;
             color: white;
         }
 
@@ -961,7 +963,362 @@
             text-align: center;
             font-size: 11px;
             color: var(--text-tertiary);
-            margin-top: 10px;
+            margin-top: 4px;
+        }
+
+        /* Agent 历史记录展开 */
+        .agent-item-wrapper {
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+        .agent-item-wrapper .agent-item {
+            margin-bottom: 0;
+            position: relative;
+        }
+
+        .agent-item-wrapper:hover .agent-actions {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .agent-actions {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            gap: 2px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .agent-action-btn {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-tertiary);
+            border: none;
+            background: transparent;
+        }
+
+        .agent-action-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .agent-action-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .agent-history {
+            display: none;
+            padding: 4px 0 8px 0;
+            animation: slideDown 0.2s ease;
+        }
+
+        .agent-history.expanded {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+
+        .history-item:hover {
+            background: rgba(0, 0, 0, 0.04);
+            color: var(--text-primary);
+        }
+
+        .history-item svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            color: var(--text-tertiary);
+        }
+
+        .history-item-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-more {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 2px;
+        }
+
+        .history-more:hover {
+            color: var(--text-primary);
+        }
+
+        .history-more svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* 更多菜单 */
+        .more-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 4px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 8px;
+            min-width: 160px;
+            display: none;
+            z-index: 100;
+        }
+
+        .more-menu.show {
+            display: block;
+        }
+
+        .more-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        .more-menu-item:hover {
+            background: #f5f5f5;
+        }
+
+        .more-menu-item svg {
+            width: 16px;
+            height: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* 对话消息区域 */
+        .chat-messages {
+            display: none;
+            flex-direction: column;
+            gap: 24px;
+            padding: 20px 0;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .chat-messages.active {
+            display: flex;
+        }
+
+        /* 用户消息 */
+        .message-user {
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .message-user-content {
+            background: #E55318;
+            border-radius: 16px;
+            padding: 12px 18px;
+            font-size: 14px;
+            color: #ffffff;
+            line-height: 1.6;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .message-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* AI 消息 */
+        .message-ai {
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .message-ai-content {
+            flex: 1;
+            max-width: calc(100% - 44px);
+        }
+
+        .message-ai-text {
+            font-size: 14px;
+            color: var(--text-primary);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .message-ai-text p {
+            margin-bottom: 12px;
+        }
+
+        .message-ai-text strong {
+            font-weight: 600;
+        }
+
+        /* Skill 示例列表 */
+        .skill-examples {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .skill-example-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .skill-example-icon {
+            font-size: 16px;
+        }
+
+        /* Skill 类型区域 */
+        .skill-type-section {
+            margin: 20px 0;
+        }
+
+        .skill-type-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .skill-type-icon {
+            font-size: 16px;
+        }
+
+        .skill-type-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding-left: 22px;
+        }
+
+        /* Skill 卡片网格（AI回复中的） */
+        .skill-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .skill-card-mini {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .skill-card-mini:hover {
+            border-color: #d0d0d0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .skill-card-mini-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .skill-card-mini-desc {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        /* 消息底部操作栏 */
+        .message-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .message-action-btn {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-tertiary);
+            border: none;
+            background: transparent;
+        }
+
+        .message-action-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-secondary);
+        }
+
+        .message-action-btn svg {
+            width: 14px;
+            height: 14px;
         }
 
         /* 滚动条样式 */
@@ -1108,13 +1465,79 @@
                         </div>
                     </div>
                     <div class="agent-list">
-                        <div class="agent-item active">
-                            <div class="agent-avatar" style="background: #000000;">
-                                <span style="color: white; font-weight: bold;">F</span>
+                        <div class="agent-item-wrapper">
+                            <div class="agent-item active">
+                                <div class="agent-avatar" style="background: #000000;">
+                                    <span style="color: white; font-weight: bold;">F</span>
+                                </div>
+                                <div class="agent-info">
+                                    <div class="agent-name">AI助手</div>
+                                    <div class="agent-desc">随时随地，帮您高效干活</div>
+                                </div>
+                                <div class="agent-actions">
+                                    <button class="agent-action-btn more-btn" title="更多">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </button>
+                                    <button class="agent-action-btn toggle-btn" title="展开/收起">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="18 15 12 9 6 15"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="more-menu">
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 19V5M5 12l7-7 7 7"/>
+                                        </svg>
+                                        <span>置顶</span>
+                                    </div>
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                        <span>Agent详情</span>
+                                    </div>
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"/>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                        </svg>
+                                        <span>删除</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="agent-info">
-                                <div class="agent-name">FlowyAIPC</div>
-                                <div class="agent-desc">随时随地，帮您高效干活</div>
+                            <div class="agent-history expanded">
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">QClaw的邮件服务都能帮我...</span>
+                                </div>
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">帮我写一个 3 分钟的「社交...</span>
+                                </div>
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">"手机远程办公"都能帮我做...</span>
+                                </div>
+                                <div class="history-more">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="5" r="1"/>
+                                        <circle cx="12" cy="12" r="1"/>
+                                        <circle cx="12" cy="19" r="1"/>
+                                    </svg>
+                                    <span>展开更多</span>
+                                </div>
                             </div>
                         </div>
                         <div class="agent-item">
@@ -1201,10 +1624,13 @@
                 </header>
 
                 <div class="content-area" id="contentArea">
+                    <!-- 对话消息区域 -->
+                    <div class="chat-messages" id="chatMessages"></div>
+
                     <!-- 默认显示FlowyAIPC页面 -->
                     <div class="welcome-section" id="flowyWelcome">
                         <h1 class="welcome-title">
-                            hi，我是Flowy
+                            Hi，我是AI助手
                             <span class="sparkle">✨</span>
                         </h1>
                         <p class="welcome-subtitle">随时随地，帮您高效干活</p>
@@ -1318,51 +1744,28 @@
                             <div class="skill-title">安装你的第一个Skill</div>
                             <div class="skill-desc">一键教你安装超能力</div>
                             <div class="skill-illustration">
-                                <svg width="120" height="80" viewBox="0 0 120 80">
-                                    <rect x="20" y="20" width="60" height="40" rx="4" fill="#c084fc" opacity="0.3"/>
-                                    <rect x="25" y="25" width="50" height="30" rx="2" fill="#a855f7" opacity="0.5"/>
-                                    <rect x="30" y="30" width="40" height="20" rx="2" fill="#8b5cf6"/>
-                                    <circle cx="85" cy="45" r="15" fill="#ddd6fe"/>
-                                    <path d="M80 45 L85 50 L95 40" stroke="#8b5cf6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
+                                <img src="picture/skill.png" alt="安装Skill" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                            </div>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-title">整理桌面</div>
+                            <div class="skill-desc">还你清爽桌面</div>
+                            <div class="skill-illustration">
+                                <img src="picture/整理桌面.png" alt="整理桌面" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                             </div>
                         </div>
                         <div class="skill-card">
                             <div class="skill-title">邮件管理</div>
                             <div class="skill-desc">帮你高效处理邮件</div>
                             <div class="skill-illustration">
-                                <svg width="120" height="80" viewBox="0 0 120 80">
-                                    <rect x="30" y="25" width="50" height="35" rx="4" fill="#fdba74"/>
-                                    <path d="M30 30 L55 50 L80 30" fill="#fb923c"/>
-                                    <circle cx="90" cy="30" r="12" fill="#fef3c7"/>
-                                    <text x="90" y="35" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="bold">✓</text>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="skill-card">
-                            <div class="skill-title">整理桌面</div>
-                            <div class="skill-desc">还你清爽电脑桌面</div>
-                            <div class="skill-illustration">
-                                <svg width="120" height="80" viewBox="0 0 120 80">
-                                    <rect x="35" y="35" width="40" height="25" rx="2" fill="#d4a574"/>
-                                    <rect x="40" y="30" width="30" height="20" rx="2" fill="#c49a6c"/>
-                                    <rect x="45" y="25" width="20" height="15" rx="2" fill="#b89060"/>
-                                    <line x1="25" y1="55" x2="85" y2="55" stroke="#86efac" stroke-width="4" stroke-linecap="round"/>
-                                    <path d="M20 55 L30 45 L25 55" fill="#4ade80"/>
-                                </svg>
+                                <img src="picture/邮件管理.png" alt="邮件管理" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                             </div>
                         </div>
                         <div class="skill-card">
                             <div class="skill-title">手机远程办公</div>
                             <div class="skill-desc">随时处理在线任务</div>
                             <div class="skill-illustration">
-                                <svg width="120" height="80" viewBox="0 0 120 80">
-                                    <circle cx="60" cy="45" r="25" fill="#93c5fd"/>
-                                    <path d="M45 45 Q60 30 75 45" stroke="#3b82f6" stroke-width="3" fill="none"/>
-                                    <rect x="70" y="20" width="20" height="30" rx="3" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
-                                    <rect x="72" y="22" width="16" height="20" rx="1" fill="#60a5fa"/>
-                                    <circle cx="80" cy="46" r="2" fill="#6b7280"/>
-                                </svg>
+                                <img src="picture/手机远程.png" alt="手机远程办公" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                             </div>
                         </div>
                     </div>
@@ -1694,7 +2097,12 @@
             }
             
             agentItems.forEach(item => {
-                item.addEventListener('click', function() {
+                item.addEventListener('click', function(e) {
+                    // 如果点击的是操作按钮或菜单，不切换页面
+                    if (e.target.closest('.agent-actions') || e.target.closest('.more-menu')) {
+                        return;
+                    }
+                    
                     // 更新选中状态
                     agentItems.forEach(i => i.classList.remove('active'));
                     this.classList.add('active');
@@ -1715,8 +2123,8 @@
                         if (refreshBtn) refreshBtn.style.display = 'none';
                         if (skillsGrid) skillsGrid.style.display = 'none';
                         if (gameDesignerPage) gameDesignerPage.style.display = 'flex';
-                    } else if (agentName === 'FlowyAIPC') {
-                        // 显示 FlowyAIPC 默认页面
+                    } else if (agentName === 'AI助手') {
+                        // 显示 AI助手 默认页面
                         showDefaultPage();
                     } else {
                         // 其他 Agent 显示默认页面
@@ -1724,6 +2132,248 @@
                     }
                 });
             });
+        })();
+
+        // Agent 历史记录展开功能
+        (function() {
+            const agentWrappers = document.querySelectorAll('.agent-item-wrapper');
+            
+            agentWrappers.forEach(wrapper => {
+                const toggleBtn = wrapper.querySelector('.toggle-btn');
+                const moreBtn = wrapper.querySelector('.more-btn');
+                const history = wrapper.querySelector('.agent-history');
+                const moreMenu = wrapper.querySelector('.more-menu');
+                
+                // 点击展开/收起按钮
+                if (toggleBtn && history) {
+                    toggleBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        history.classList.toggle('expanded');
+                        
+                        // 旋转箭头图标
+                        const svg = this.querySelector('svg');
+                        if (history.classList.contains('expanded')) {
+                            svg.style.transform = 'rotate(180deg)';
+                        } else {
+                            svg.style.transform = 'rotate(0deg)';
+                        }
+                        svg.style.transition = 'transform 0.2s';
+                    });
+                }
+                
+                // 点击更多按钮
+                if (moreBtn && moreMenu) {
+                    moreBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        // 关闭其他菜单
+                        document.querySelectorAll('.more-menu').forEach(menu => {
+                            if (menu !== moreMenu) menu.classList.remove('show');
+                        });
+                        moreMenu.classList.toggle('show');
+                    });
+                }
+                
+                // 点击菜单项
+                if (moreMenu) {
+                    moreMenu.querySelectorAll('.more-menu-item').forEach(item => {
+                        item.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            const text = this.querySelector('span').textContent;
+                            console.log('点击了：' + text);
+                            moreMenu.classList.remove('show');
+                        });
+                    });
+                }
+            });
+            
+            // 点击外部关闭菜单
+            document.addEventListener('click', function() {
+                document.querySelectorAll('.more-menu').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+            });
+        })();
+
+        // 对话消息功能
+        (function() {
+            const chatMessages = document.getElementById('chatMessages');
+            const contentArea = document.getElementById('contentArea');
+            const flowyWelcome = document.getElementById('flowyWelcome');
+            const skillsGrid = document.getElementById('skillsGrid');
+            const refreshBtn = document.getElementById('refreshBtn');
+            const inputEditor = document.querySelector('.input-editor');
+
+            // 显示对话区域，隐藏欢迎页面
+            function showChatArea() {
+                chatMessages.classList.add('active');
+                if (flowyWelcome) flowyWelcome.style.display = 'none';
+                if (skillsGrid) skillsGrid.style.display = 'none';
+                if (refreshBtn) refreshBtn.style.display = 'none';
+                // 滚动到底部
+                setTimeout(() => {
+                    contentArea.scrollTop = contentArea.scrollHeight;
+                }, 100);
+            }
+
+            // 添加用户消息
+            function addUserMessage(text) {
+                const messageHtml = `
+                    <div class="message-user">
+                        <div class="message-user-content">${escapeHtml(text)}</div>
+                        <div class="message-avatar">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="用户头像">
+                        </div>
+                    </div>
+                `;
+                chatMessages.insertAdjacentHTML('beforeend', messageHtml);
+                contentArea.scrollTop = contentArea.scrollHeight;
+            }
+
+            // 添加 AI 消息
+            function addAiMessage(htmlContent) {
+                const messageHtml = `
+                    <div class="message-ai">
+                        <div class="message-avatar" style="background: #000000; display: flex; align-items: center; justify-content: center;">
+                            <span style="color: white; font-weight: bold; font-size: 14px;">F</span>
+                        </div>
+                        <div class="message-ai-content">
+                            <div class="message-ai-text">${htmlContent}</div>
+                            <div class="message-actions">
+                                <button class="message-action-btn" title="复制">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                </button>
+                                <button class="message-action-btn" title="点赞">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                                    </svg>
+                                </button>
+                                <button class="message-action-btn" title="点踩">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/>
+                                    </svg>
+                                </button>
+                                <button class="message-action-btn" title="重新生成">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23 4 23 10 17 10"/>
+                                        <polyline points="1 20 1 14 7 14"/>
+                                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                                    </svg>
+                                </button>
+                                <button class="message-action-btn" title="朗读">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                                    </svg>
+                                </button>
+                                <button class="message-action-btn" title="分享">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="18" cy="5" r="3"/>
+                                        <circle cx="6" cy="12" r="3"/>
+                                        <circle cx="18" cy="19" r="3"/>
+                                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.insertAdjacentHTML('beforeend', messageHtml);
+                contentArea.scrollTop = contentArea.scrollHeight;
+            }
+
+            // 转义 HTML
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            // Skill 安装回复内容
+            const skillReplyContent = `
+                <p>Skill 就是给 AI Agent 装上的「专项能力」，不同的 Skill 让 Agent 能做不同的事情。就好比一个人本来只会说话，装了不同的 Skill 之后：</p>
+                <div class="skill-examples">
+                    <div class="skill-example-item">
+                        <span class="skill-example-icon">☁️</span>
+                        <span>装了「天气 Skill」→ 能实时查天气</span>
+                    </div>
+                    <div class="skill-example-item">
+                        <span class="skill-example-icon">📁</span>
+                        <span>装了「文件 Skill」→ 能读写各种文档</span>
+                    </div>
+                    <div class="skill-example-item">
+                        <span class="skill-example-icon">💻</span>
+                        <span>装了「代码 Skill」→ 能写程序、跑代码</span>
+                    </div>
+                </div>
+                <p>👇 Skills的类型有很多，让我为你举个例子：</p>
+                <div class="skill-type-section">
+                    <div class="skill-type-title">
+                        <span class="skill-type-icon">📁</span>
+                        <span>文件读写类</span>
+                    </div>
+                    <div class="skill-type-desc">
+                        文件阅读：把 PDF、Word、Excel、TXT 丢给它，它帮你读懂里面写了什么<br>
+                        看图理解：把图片发给它，它能看懂图里的内容，比如识别表格截图、分析图表
+                    </div>
+                </div>
+                <p>✨ <strong>怎么安装？说句话就行，啥都不用管！</strong></p>
+                <p>你不需要手动去找、去装任何 Skill。只要把你想做的事用大白话说清楚，QClaw 就会自动识别当前任务需要哪些 Skill，并在后台悄悄完成安装，全程无感，立刻开干。</p>
+                <div class="skill-cards-grid">
+                    <div class="skill-card-mini">
+                        <div class="skill-card-mini-title">实时天气 Skill</div>
+                        <div class="skill-card-mini-desc">安装Weather技能</div>
+                    </div>
+                    <div class="skill-card-mini">
+                        <div class="skill-card-mini-title">文件处理 Skill</div>
+                        <div class="skill-card-mini-desc">安装docx技能</div>
+                    </div>
+                    <div class="skill-card-mini">
+                        <div class="skill-card-mini-title">代码开发 Skill</div>
+                        <div class="skill-card-mini-desc">安装GitHub技能</div>
+                    </div>
+                </div>
+            `;
+
+            // 点击 Skill 卡片
+            document.querySelectorAll('.skill-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('.skill-title').textContent;
+                    
+                    if (title === '安装你的第一个Skill') {
+                        showChatArea();
+                        addUserMessage('请解释什么是skill？说明如何安装skill？');
+                        
+                        // 模拟 AI 回复延迟
+                        setTimeout(() => {
+                            addAiMessage(skillReplyContent);
+                        }, 800);
+                    }
+                });
+            });
+
+            // 输入框发送消息
+            if (inputEditor) {
+                inputEditor.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        const text = this.textContent.trim();
+                        if (text) {
+                            showChatArea();
+                            addUserMessage(text);
+                            this.textContent = '';
+                            
+                            // 模拟 AI 回复
+                            setTimeout(() => {
+                                addAiMessage('<p>收到你的消息：' + escapeHtml(text) + '</p><p>我是 Flowy，很高兴为你服务！</p>');
+                            }, 800);
+                        }
+                    }
+                });
+            }
         })();
     </script>
 </body>
